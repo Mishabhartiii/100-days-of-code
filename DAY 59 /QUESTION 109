@@ -1,0 +1,41 @@
+//Write a program to take an integer array arr and an integer k as inputs. Print the maximum sum of all the subarrays of size k.
+
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    int n, k;
+    cin >> n;
+
+    vector<int> arr(n);
+
+    // Input array elements
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    cin >> k;
+
+    // Calculate sum of first window
+    int sum = 0;
+
+    for (int i = 0; i < k; i++) {
+        sum += arr[i];
+    }
+
+    int maxSum = sum;
+
+    // Slide the window
+    for (int i = k; i < n; i++) {
+        sum = sum + arr[i] - arr[i - k];
+
+        if (sum > maxSum) {
+            maxSum = sum;
+        }
+    }
+
+    cout << maxSum;
+
+    return 0;
+}
