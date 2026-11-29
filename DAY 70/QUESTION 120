@@ -1,0 +1,32 @@
+//Write a program to take a string input. Change it to sentence case.
+
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+int main() {
+    char str[1000];
+
+    // Input string
+    fgets(str, sizeof(str), stdin);
+
+    // Convert first character to uppercase
+    int first = 1;
+
+    for (int i = 0; str[i] != '\0'; i++) {
+
+        if (isalpha((unsigned char)str[i])) {
+            if (first) {
+                str[i] = toupper((unsigned char)str[i]);
+                first = 0;
+            } else {
+                str[i] = tolower((unsigned char)str[i]);
+            }
+        }
+    }
+
+    // Print sentence case string
+    printf("%s", str);
+
+    return 0;
+}
